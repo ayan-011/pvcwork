@@ -5,18 +5,22 @@ import { useRef, useState } from "react";
 import { Play, Pause } from "lucide-react";
 
 const Welcome = () => {
-    const videoRef = useRef(null);
+   const videoRef = useRef<HTMLVideoElement>(null);
     const [isPlaying, setIsPlaying] = useState(true);
 
     const toggleVideo = () => {
-        if (videoRef.current.paused) {
-            videoRef.current.play();
-            setIsPlaying(true);
-        } else {
-            videoRef.current.pause();
-            setIsPlaying(false);
-        }
-    };
+    const video = videoRef.current;
+
+    if (!video) return;
+
+    if (video.paused) {
+        video.play();
+        setIsPlaying(true);
+    } else {
+        video.pause();
+        setIsPlaying(false);
+    }
+};
 
     return (
         <div className="relative w-full min-h-screen">
