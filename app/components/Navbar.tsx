@@ -8,7 +8,7 @@ const Navbar = () => {
         text-[4.4vw] sm:text-[3vw] md:text-[1.2vw] select-none">
 
         <div className="content">
-            <div className="navbar">Navbar</div>
+            <div className="navbar font-semibold font-[Plus_Jakarta_Sans] italic">Ahaan</div>
         </div>
 
         <div className="details md:flex hidden gap-[6vw]   ">

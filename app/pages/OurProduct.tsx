@@ -38,7 +38,8 @@ const OurProduct = () => {
             
             <div className="relative z-10 min-h-screen flex flex-col gap-[5vw] sm:px-6 px-0 py-[10vw]">
                 <div className=" text-center flex flex-col gap-[4vw] items-center ">
-                    <h2 className="text-[7vw] sm:text-5xl md:text-[3.4vw] font-bold tracking-tight text-gray-500 px-6 sm:px-0">
+                    <h2 className="text-[7vw] sm:text-5xl md:text-[3.4vw] font-bold tracking-tight text-gray-500 
+                       px-6 sm:px-0 select-none">
                         Our Product
                     </h2>
 
