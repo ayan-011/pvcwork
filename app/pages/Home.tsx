@@ -6,36 +6,38 @@ const Home = () => {
     <div className="w-full min-h-screen flex flex-col items-center p-2">
 
   {/* Navbar */}
-  <div className="navbar w-full flex justify-center relative z-20 ">
+  <div className="navbar w-full flex justify-center relative z-50 ">
     <Navbar />
   </div>
 
   {/* Hero Section */}
-  <div className="flex flex-col items-center justify-center text-center flex-1 gap-6 px-4">
+  <div className="flex flex-col items-center justify-center text-center flex-1 md:gap-[1.5vw] gap-[5vw] px-0 md:px-4 bg-red-">
 
     {/* Tagline */}
-    <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-gray-500">
-      Elegance in <span className="text-[#3f84dc]">Wood,</span>
+    <h1 className="text-[9vw] md:text-[7vw] lg:text-[6vw] sm:font-bold  font-extrabold tracking-tight text-gray-500 leading-[11vw] sm:leading-none">
+      <span className="text-[#3f84dc]">Elegance</span> in Wood,
       <br />
       Excellence in Panels.
     </h1>
 
     {/* Description */}
-    <p className="text-gray-400 text-sm md:text-lg max-w-2xl">
+    <p className="text-gray-400 text-md md:text-[1.2vw] md:max-w-[52vw] max-w-[80vw] tracking-tight bg-red-">
      At Ahaan Woodwork & PVC Panel, we design and craft premium wood and PVC panel solutions that combine
       timeless beauty with modern functionality. From elegant wooden furniture to stylish wall
        panels and customized interiors, we bring precision, creativity, and durability to every project.
     </p>
 
     {/* Buttons */}
-    <div className="flex gap-4 mt-4">
-      <button className="px-7 py-3 rounded-full bg-[#3f84dc] text-white font-medium">
-        Get Started
+    <div className="flex gap-[1.5vw] mt-[3vw] ">
+      <button className="px-[5vw] py-[3vw] sm:px-[4vw] sm:py-[1.5vw]  md:px-[3vw] md:py-[1vw]  rounded-full bg-[#3f84dc]
+       text-white font-medium  text-[4vw] sm:text-[2vw] md:text-[1vw] cursor-pointer hover:bg-[#2882f7e7]  ">
+        View Services
       </button>
 
-      <button className="px-7 py-3 rounded-full border border-gray-500 text-gray-500 font-medium">
-        Explore More
-      </button>
+      <button className="px-[5vw] py-[3vw] sm:px-[4vw] sm:py-[1.5vw]  md:px-[3vw] md:py-[1vw]  rounded-full border border-gray-500
+       text-gray-500 font-medium text-[4vw] sm:text-[2vw] md:text-[1vw] cursor-pointer">
+        Know More
+      </button> 
     </div>
 
   </div>
