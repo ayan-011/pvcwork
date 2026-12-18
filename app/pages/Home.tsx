@@ -11,11 +11,12 @@ const Home = () => {
   </div>
 
   {/* Hero Section */}
-  <div className="flex flex-col items-center justify-center text-center flex-1 md:gap-[1.5vw] gap-[5vw] px-0 md:px-4 bg-red-">
+  <div className="flex flex-col items-center justify-center text-center flex-1 md:gap-[1.5vw] gap-[5vw] px-0 md:px-4 select-none bg-red-">
 
     {/* Tagline */}
-    <h1 className="text-[9vw] md:text-[7vw] lg:text-[6vw] sm:font-bold  font-extrabold tracking-tight text-gray-500 leading-[11vw] sm:leading-none">
-      <span className="text-[#3f84dc]">Elegance</span> in Wood,
+    <h1 className="text-[9vw] md:text-[7vw] lg:text-[6vw] sm:font-bold  font-extrabold tracking-tight text-gray-500 
+    leading-[11vw] sm:leading-none font-[Plus_Jakarta_Sans]">
+      <span className="text-[#3f84dc] italic">Elegance</span> in Wood,
       <br />
       Excellence in Panels.
     </h1>

@@ -5,6 +5,8 @@ import { motion, useScroll, useTransform, useMotionValue } from "framer-motion";
 import FoggyGridBackground from "./components/bg";
 import Home from "./pages/Home";
 import Welcome from "./pages/Welcome";
+import OurProduct from "./pages/OurProduct";
+import Blurplatform from "./Blurplatform";
 
 type FloatingImageProps = {
   src: string;
@@ -163,12 +165,12 @@ const FLOATING_IMAGES: FloatingImageProps[] = [
   // --- Home / top of the page ---
   { src: "/toolsimg/measuretap.png", x: 7, y: 1.2, speed: -0.3, driftX: -0.03, rotate: -10, spin: -0.01, className: "w-[22vw] sm:w-[14vw] float-image" },
   { src: "/toolsimg/grinder.png", x: 85, y: 9, speed: -0.6, driftX: 0.02, rotate: 12, spin: 0.01, className: "w-[14vw] sm:w-[9vw] opacity-40 sm:blur-sm blur-[2px] float-image" },
+  { src: "/toolsimg/drill.png", x: 2, y: 20, speed: -0.4, driftX: 0.04, rotate: 19, className: "w-[20vw] sm:w-[12vw] float-image rotate-23" },
+  { src: "/toolsimg/hammerdrill.png", x: 55, y: 22, speed: -0.3, driftX: 0, rotate: 5, className: "hidden sm:block w-[10vw] blur-md opacity-80 float-image" },
 
   // --- Middle of the page ---
-  { src: "/toolsimg/drill.png", x: 2, y: 27, speed: -0.4, driftX: 0.04, rotate: 19, className: "w-[20vw] sm:w-[12vw] float-image" },
-  { src: "/toolsimg/grinder.png", x: 84, y: 40, speed: -0.7, driftX: -0.04, rotate: -6, spin: 0.02, className: "w-[22vw] sm:w-[13vw]" },
+  { src: "/toolsimg/grinder.png", x: 84, y: 40, speed: -0.7, driftX: -0.04, rotate: -6, spin: 0.02, className: "w-[22vw] sm:w-[13vw] " },
   // { src: "/homeimages/tools.png", x: 8, y: 58, speed: -0.25, driftX: 0.03, rotate: -14, className: "hidden sm:block w-[12vw]" },
-  { src: "/toolsimg/grinder.png", x: 52, y: 66, speed: 0.3, driftX: 0, rotate: 5, className: "hidden sm:block w-[16vw]" },
 
   // --- Near the footer ---
   { src: "/toolsimg/grinder.png", x: 82, y: 86, speed: 0.2, driftX: -0.02, rotate: 10, spin: 0.01, className: "hidden sm:block w-[12vw]" },
@@ -190,7 +192,7 @@ const page = () => {
 
       <div className="relative z-10 w-full max-w-[98vw] ">
         <Home />
-        <Welcome />
+        <Blurplatform />
       </div>
     </div>
   );
