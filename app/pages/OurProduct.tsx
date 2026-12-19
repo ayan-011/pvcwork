@@ -34,16 +34,17 @@ const SERVICES: Service[] = [
 
 const OurProduct = () => {
   return (
-     <div className="relative w-full min-h-screen">
+     <div className="relative w-full min-h- ">
             
-            <div className="relative z-10 min-h-screen flex flex-col gap-[5vw] sm:px-6 px-0 py-[10vw]">
+            <div className="relative z-10 min-h-fit flex flex-col gap-[5vw] sm:px-6 px-0 py-[10vw] 
+            bg-blue- ">
                 <div className=" text-center flex flex-col gap-[4vw] items-center ">
-                    <h2 className="text-[7vw] sm:text-5xl md:text-[3.4vw] font-bold tracking-tight text-gray-600 
+                    <h2 className="text-[7vw] sm:text-3xl  md:text-[3.4vw] font-bold tracking-tight text-gray-600 
                        px-6 sm:px-0 select-none">
-                        Our Product
+                        Our Products
                     </h2>
 
-                    <div className="max-w-4xl lg:max-w-[62vw]  flex flex-col gap-5 text-md sm:text-[2.4vw] md:text-[1.4vw] lg:[2vw] tracking-tighter sm:tracking-tight text-gray-500 px-3 sm:px-0 bg- ">
+                    <div className="max-w-4xl sm:max-w-[78vw] md:max-w-[65vw] lg:max-w-[62vw]  flex flex-col gap-5 text-md sm:text-[2.4vw] md:text-[1.7vw] lg:text-[1.4vw] lg:[2vw] tracking-tighter sm:tracking-tight text-gray-500 px-3 sm:px-0 bg- ">
                         <p className="leading-relaxed tracking-tight sm:tracking-normal">
                            We offer a wide range of premium woodwork and PVC panel solutions, including wall 
                            panels, wardrobes, modular cupboards, ceiling designs, and decorative fittings. 
