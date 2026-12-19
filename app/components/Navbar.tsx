@@ -37,7 +37,9 @@ const Navbar = () => {
 
   // close on Escape, and if the screen grows to desktop size
   useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+  if (e.key === 'Escape') setMenuOpen(false)
+}
     const onResize = () => window.innerWidth >= 768 && setMenuOpen(false)
     window.addEventListener('keydown', onKey)
     window.addEventListener('resize', onResize)
