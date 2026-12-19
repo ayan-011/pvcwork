@@ -7,6 +7,7 @@ import Home from "./pages/Home";
 import Welcome from "./pages/Welcome";
 import OurProduct from "./pages/OurProduct";
 import Blurplatform from "./Blurplatform";
+import Gallery from "./pages/Gallery";
 
 type FloatingImageProps = {
   src: string;
@@ -190,9 +191,10 @@ const page = () => {
         ))}
       </div>
 
-      <div className="relative z-10 w-full max-w-[98vw] ">
+      <div className="relative z-0 w-full max-w-[98vw] ">
         <Home />
         <Blurplatform />
+
       </div>
     </div>
   );

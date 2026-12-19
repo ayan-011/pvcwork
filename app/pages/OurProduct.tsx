@@ -43,7 +43,7 @@ const OurProduct = () => {
                         Our Product
                     </h2>
 
-                    <div className="max-w-4xl lg:max-w-[62vw]  flex flex-col gap-5 text-[3vw] sm:text-[2.4vw] md:text-[1.4vw] lg:[2vw] tracking-tighter sm:tracking-tight text-gray-500 px-3 sm:px-0 bg- ">
+                    <div className="max-w-4xl lg:max-w-[62vw]  flex flex-col gap-5 text-md sm:text-[2.4vw] md:text-[1.4vw] lg:[2vw] tracking-tighter sm:tracking-tight text-gray-500 px-3 sm:px-0 bg- ">
                         <p className="leading-relaxed tracking-tight sm:tracking-normal">
                            We offer a wide range of premium woodwork and PVC panel solutions, including wall 
                            panels, wardrobes, modular cupboards, ceiling designs, and decorative fittings. 
