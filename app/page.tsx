@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useMotionValue } from "framer-motion";
 import FoggyGridBackground from "./components/bg";
 import Home from "./pages/Home";
@@ -9,13 +9,19 @@ import OurProduct from "./pages/OurProduct";
 import Blurplatform from "./Blurplatform";
 import Gallery from "./pages/Gallery";
 
+type Bp = "base" | "sm" | "md" | "lg";
+/** per-breakpoint [x, y]. Missing breakpoints fall back to the next smaller one. */
+type Pos = Partial<Record<Bp, [number, number]>>;
+
 type FloatingImageProps = {
   src: string;
   alt?: string;
-  /** starting position, % of the whole page width */
-  x: number;
-  /** starting position, % of the whole page height */
-  y: number;
+  /** starting position, % of the whole page width (used when `pos` is not given) */
+  x?: number;
+  /** starting position, % of the whole page height (used when `pos` is not given) */
+  y?: number;
+  /** responsive starting position: { base, sm, md, lg } -> [x, y]. Overrides x / y */
+  pos?: Pos;
   /** positive = moves up as you scroll, negative = moves down */
   speed?: number;
   /** moves sideways while scrolling (positive = right, negative = left) */
@@ -26,6 +32,44 @@ type FloatingImageProps = {
   rotate?: number;
   className?: string;
 };
+
+const BP_ORDER: Bp[] = ["base", "sm", "md", "lg"];
+
+// Matches Tailwind's default breakpoints: sm 640, md 768, lg 1024.
+function useBreakpoint(): Bp {
+  const [bp, setBp] = useState<Bp>("base");
+  useEffect(() => {
+    const get = (): Bp =>
+      window.matchMedia("(min-width: 1024px)").matches
+        ? "lg"
+        : window.matchMedia("(min-width: 768px)").matches
+        ? "md"
+        : window.matchMedia("(min-width: 640px)").matches
+        ? "sm"
+        : "base";
+    const update = () => setBp(get());
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  return bp;
+}
+
+function resolvePos(
+  x: number | undefined,
+  y: number | undefined,
+  pos: Pos | undefined,
+  bp: Bp
+): [number, number] {
+  const fallback: [number, number] = [x ?? 0, y ?? 0];
+  if (!pos) return fallback;
+  let result = pos.base ?? fallback;
+  for (const key of BP_ORDER.slice(0, BP_ORDER.indexOf(bp) + 1)) {
+    const p = pos[key];
+    if (p) result = p;
+  }
+  return result;
+}
 
 // Clicking these never starts a drag, so buttons / links / inputs on top still work.
 // Add data-no-drag to any other element that should always win over a floating image.
@@ -47,14 +91,18 @@ function FloatingImage({
   alt = "",
   x,
   y,
+  pos,
+  bp,
   speed = 0.2,
   driftX = 0,
   spin = 0,
   rotate = 0,
   className = "",
-}: FloatingImageProps) {
+}: FloatingImageProps & { bp: Bp }) {
   const { scrollY } = useScroll();
   const boxRef = useRef<HTMLDivElement>(null);
+
+  const [left, top] = resolvePos(x, y, pos, bp);
 
   // user drag offset (never reset)
   const dragX = useMotionValue(0);
@@ -145,7 +193,7 @@ function FloatingImage({
   return (
     <motion.div
       ref={boxRef}
-      style={{ left: `${x}%`, top: `${y}%`, x: moveX, y: moveY }}
+      style={{ left: `${left}%`, top: `${top}%`, x: moveX, y: moveY }}
       className="absolute pointer-events-none select-none will-change-transform"
     >
       {/* rotation is on an inner element so it never tilts the drag direction */}
@@ -161,13 +209,16 @@ function FloatingImage({
 }
 
 // x / y are % of the WHOLE page (home -> footer), so spread y from 0 to ~95.
+// Use plain x / y for a fixed position, or pos={{ base, sm, md, lg }} (each [x, y])
+// to move an image per screen size. A missing breakpoint uses the next smaller one.
 // Each image scrolls differently (speed / driftX / spin), so the page feels layered.
 const FLOATING_IMAGES: FloatingImageProps[] = [
   // --- Home / top of the page ---
-  { src: "/toolsimg/measuretap.png", x: 7, y: 0.5, speed: -0.3, driftX: -0.03, rotate: -10, spin: -0.01, className: "w-[22vw] sm:w-[14vw] float-image" },
-  { src: "/toolsimg/grinder.png", x: 85, y: 4, speed: -0.8, driftX: 0.02, rotate: 12, spin: 0.01, className: "w-[14vw] sm:w-[9vw] opacity-40 sm:blur-sm blur-[2px] float-image" },
-  { src: "/toolsimg/drill.png", x: 1, y: 10, speed: -0.5, driftX: 0.04, rotate: 19, className: "w-[20vw] sm:w-[12vw] float-image rotate-23" },
-  { src: "/toolsimg/hammerdrill.png", x: 55, y: 14, speed: 0.4, driftX: 0, rotate: 5, className: "hidden sm:block w-[10vw] blur-md opacity-80 float-image" },
+  { src: "/toolsimg/measuretap.png", pos: {base: [1,1],sm: [3, 0.7], md: [8, 0.7], lg: [8, 0.7] }, speed: -0.3, driftX: -0.03, rotate: -10, spin: -0.01, className: "w-[22vw] sm:w-[14vw] float-image" },
+  { src: "/toolsimg/grinder.png", pos: {base: [85, 4], sm: [85, 3], md: [85, 6], lg: [85, 4] }, speed: -0.8, driftX: 0.02, rotate: 12, spin: 0.01, className: "w-[14vw] sm:w-[9vw] opacity-40 sm:blur-sm blur-[2px] float-image" },
+  // Responsive example: base keeps your original spot (1, 10); sm / md / lg are placeholders, tune them.
+  { src: "/toolsimg/drill.png", pos: { base: [1, 11], sm: [3, 10], md: [5, 14.5], lg: [1, 11] }, speed: -0.5, driftX: 0.04, rotate: 19, className: "w-[20vw] sm:w-[12vw] float-image rotate-23" },
+  { src: "/toolsimg/hammerdrill.png", pos: {base: [55, 14], sm: [55, 11], md: [55, 17], lg: [55, 14] }, speed: 0.4, driftX: 0, rotate: 5, className: "hidden sm:block w-[10vw] blur-md opacity-80 float-image" },
 
   // --- Middle of the page ---
   // { src: "/toolsimg/grinder.png", x: 84, y: 40, speed: -0.7, driftX: -0.04, rotate: -6, spin: 0.02, className: "w-[22vw] sm:w-[13vw] " },
@@ -179,6 +230,9 @@ const FLOATING_IMAGES: FloatingImageProps[] = [
 ];
 
 const page = () => {
+  // one listener for the whole page, passed down to every image
+  const bp = useBreakpoint();
+
   return (
     // relative + overflow-x-clip: images are positioned against the whole page,
     // and none of them can cause a sideways scrollbar. (min-h so a footer can make it taller)
@@ -187,7 +241,7 @@ const page = () => {
           by window listeners inside FloatingImage, so the content can stay on top. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
         {FLOATING_IMAGES.map((img, i) => (
-          <FloatingImage key={`${img.src}-${i}`} {...img} />
+          <FloatingImage key={`${img.src}-${i}`} {...img} bp={bp} />
         ))}
       </div>
 
