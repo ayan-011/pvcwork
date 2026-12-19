@@ -104,13 +104,13 @@ export default function Gallery() {
       <div className="relative z-10 min-h-screen flex flex-col gap-[5vw] sm:px-6 px-0 py-[3vw]">
         <div className=" text-center flex flex-col gap-[4vw] items-center ">
           <h2
-            className="text-[7vw] sm:text-5xl md:text-[3.4vw] font-bold tracking-tight text-gray-500 
+            className="text-[7vw] sm:text-5xl md:text-[3.4vw] font-bold tracking-tight text-gray-600 
                        px-6 sm:px-0 select-none"
           >
             Our Gallery
           </h2>
 
-          <div className="max-w-4xl lg:max-w-[62vw]  flex flex-col gap-5 text-[3vw] sm:text-[2.4vw] md:text-[1.4vw] lg:[2vw] tracking-tighter sm:tracking-tight text-gray-500 px-3 sm:px-0 bg- ">
+          <div className="max-w-4xl lg:max-w-[62vw]  flex flex-col gap-5 text-md sm:text-[2.4vw] md:text-[1.4vw] lg:[2vw] tracking-tighter sm:tracking-tight text-gray-500 px-3 sm:px-0 bg- ">
             <p className="leading-relaxed tracking-tight sm:tracking-normal">
               We offer a wide range of premium woodwork and PVC panel solutions, including wall
               panels, wardrobes, modular cupboards, ceiling designs, and decorative fittings.
@@ -128,7 +128,8 @@ export default function Gallery() {
               key={img.src}
               type="button"
               onClick={() => setActive(i)}
-              className="-mt-px -ml-px block aspect-square overflow-hidden border border-blue-500 focus:outline-none focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="-mt-px -ml-px block aspect-square overflow-hidden border border-[#3f84dc] focus:outline-none 
+              focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[#3f84dc]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

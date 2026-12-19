@@ -31,7 +31,7 @@ const Welcome = () => {
             /> */}
             <div className="relative z-10 min-h-screen flex flex-col gap-[14vw] items-center justify-center sm:px-6 px-0 py-20  bg-red- ">
                 <div className=" text-center flex flex-col gap-[4vw] bg-red- justify-center items-center md:mt-32 -mt-10">
-                    <h2 className="text-[7vw] sm:text-5xl md:text-[3.4vw] font-bold tracking-tight text-gray-500 
+                    <h2 className="text-[7vw] sm:text-5xl md:text-[3.4vw] font-bold tracking-tight text-gray-600 
                        px-6 sm:px-0 select-none ">
                         Welcome to Ahaan Woodwork &amp; PVC Panel
                     </h2>
@@ -103,11 +103,11 @@ const Welcome = () => {
                             </p>
                         </div>
 
-                        <div className="flex flex-col px-[4vw] md:px-[3vw]">
+                        <div className="flex flex-col px-[2vw] md:px-[3vw]">
                             <h2 className="text-[8vw] sm:text-[5vw] md:text-[3.5vw] font-bold tracking-tight">
                                 500+
                             </h2>
-                            <p className="text-[2.5vw] sm:text-[1.4vw] md:text-[1vw]  text-white/60 mt-2 tracking-tight">
+                            <p className="text-[2.5vw] bg-red- sm:text-[1.4vw] md:text-[1vw]  text-white/60 mt-2 tracking-tight">
                                 Projects Completed
                             </p>
                         </div>

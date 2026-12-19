@@ -38,7 +38,7 @@ const OurProduct = () => {
             
             <div className="relative z-10 min-h-screen flex flex-col gap-[5vw] sm:px-6 px-0 py-[10vw]">
                 <div className=" text-center flex flex-col gap-[4vw] items-center ">
-                    <h2 className="text-[7vw] sm:text-5xl md:text-[3.4vw] font-bold tracking-tight text-gray-500 
+                    <h2 className="text-[7vw] sm:text-5xl md:text-[3.4vw] font-bold tracking-tight text-gray-600 
                        px-6 sm:px-0 select-none">
                         Our Product
                     </h2>
@@ -59,8 +59,8 @@ const OurProduct = () => {
                  
               {/* products Section */}
                <section className="w-full px-0 py-10 md:px-6 lg:px-10">
-      <div className="mx-auto max-w-[92vw] overflow-hidden  border-[0.15vw] border-[#3f84dc] bg-white">
-        <div className="grid grid-cols-1 divide-y-[0.15vw] divide-[#3f84dc] md:grid-cols-3 md:divide-x-[0.15vw] md:divide-y-0">
+      <div className="mx-auto max-w-[92vw] overflow-hidden  border-[0.4vw] md:border-[0.1vw] border-[#3f84dc] bg-white">
+        <div className="grid grid-cols-1 divide-y-[0.4vw] divide-[#3f84dc] md:grid-cols-3 md:divide-x-[0.1vw] md:divide-y-0">
           {SERVICES.map((service) => (
             <article key={service.title} className="flex flex-col bg-white">
               <div className="aspect-[4/3] w-full overflow-hidden">

@@ -14,7 +14,7 @@ const Home = () => {
   <div className="flex flex-col items-center justify-center text-center flex-1 md:gap-[1.5vw] gap-[5vw] px-0 md:px-4 select-none bg-red-">
 
     {/* Tagline */}
-    <h1 className="text-[9vw] md:text-[7vw] lg:text-[6vw] sm:font-bold  font-extrabold tracking-tight text-gray-500 
+    <h1 className="text-[9vw] md:text-[7vw] lg:text-[6vw] sm:font-bold  font-extrabold tracking-tight text-gray-600 
     leading-[11vw] sm:leading-none font-[Plus_Jakarta_Sans]">
       <span className="text-[#3f84dc] italic">Elegance</span> in Wood,
       <br />
@@ -22,7 +22,7 @@ const Home = () => {
     </h1>
 
     {/* Description */}
-    <p className="text-gray-400 text-md md:text-[1.2vw] md:max-w-[52vw] max-w-[80vw] tracking-tight bg-red-">
+    <p className="text-gray-500 text-md md:text-[1.2vw] md:max-w-[50vw] max-w-[80vw] tracking-tight bg-red-">
      At Ahaan Woodwork & PVC Panel, we design and craft premium wood and PVC panel solutions that combine
       timeless beauty with modern functionality. From elegant wooden furniture to stylish wall
        panels and customized interiors, we bring precision, creativity, and durability to every project.

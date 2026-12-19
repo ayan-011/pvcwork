@@ -165,17 +165,17 @@ function FloatingImage({
 const FLOATING_IMAGES: FloatingImageProps[] = [
   // --- Home / top of the page ---
   { src: "/toolsimg/measuretap.png", x: 7, y: 1.2, speed: -0.3, driftX: -0.03, rotate: -10, spin: -0.01, className: "w-[22vw] sm:w-[14vw] float-image" },
-  { src: "/toolsimg/grinder.png", x: 85, y: 9, speed: -0.6, driftX: 0.02, rotate: 12, spin: 0.01, className: "w-[14vw] sm:w-[9vw] opacity-40 sm:blur-sm blur-[2px] float-image" },
-  { src: "/toolsimg/drill.png", x: 2, y: 20, speed: -0.4, driftX: 0.04, rotate: 19, className: "w-[20vw] sm:w-[12vw] float-image rotate-23" },
-  { src: "/toolsimg/hammerdrill.png", x: 55, y: 22, speed: -0.3, driftX: 0, rotate: 5, className: "hidden sm:block w-[10vw] blur-md opacity-80 float-image" },
+  { src: "/toolsimg/grinder.png", x: 85, y: 4, speed: -0.8, driftX: 0.02, rotate: 12, spin: 0.01, className: "w-[14vw] sm:w-[9vw] opacity-40 sm:blur-sm blur-[2px] float-image" },
+  { src: "/toolsimg/drill.png", x: 1, y: 10, speed: -0.5, driftX: 0.04, rotate: 19, className: "w-[20vw] sm:w-[12vw] float-image rotate-23" },
+  { src: "/toolsimg/hammerdrill.png", x: 55, y: 14, speed: 0.4, driftX: 0, rotate: 5, className: "hidden sm:block w-[10vw] blur-md opacity-80 float-image" },
 
   // --- Middle of the page ---
-  { src: "/toolsimg/grinder.png", x: 84, y: 40, speed: -0.7, driftX: -0.04, rotate: -6, spin: 0.02, className: "w-[22vw] sm:w-[13vw] " },
+  // { src: "/toolsimg/grinder.png", x: 84, y: 40, speed: -0.7, driftX: -0.04, rotate: -6, spin: 0.02, className: "w-[22vw] sm:w-[13vw] " },
   // { src: "/homeimages/tools.png", x: 8, y: 58, speed: -0.25, driftX: 0.03, rotate: -14, className: "hidden sm:block w-[12vw]" },
 
   // --- Near the footer ---
-  { src: "/toolsimg/grinder.png", x: 82, y: 86, speed: 0.2, driftX: -0.02, rotate: 10, spin: 0.01, className: "hidden sm:block w-[12vw]" },
-  { src: "/toolsimg/grinder.png", x: 6, y: 90, speed: -0.15, driftX: 0.03, rotate: -8, className: "w-[18vw] sm:w-[10vw]" },
+  // { src: "/toolsimg/grinder.png", x: 82, y: 86, speed: 0.2, driftX: -0.02, rotate: 10, spin: 0.01, className: "hidden sm:block w-[12vw]" },
+  // { src: "/toolsimg/grinder.png", x: 6, y: 90, speed: -0.15, driftX: 0.03, rotate: -8, className: "w-[18vw] sm:w-[10vw]" },
 ];
 
 const page = () => {

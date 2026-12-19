@@ -52,7 +52,7 @@ const Navbar = () => {
       {/* NAVBAR (hides on scroll down) */}
       <div
         className={`fixed top-3 inset-x-0 z-50 flex justify-center pointer-events-none
-          transition-transform duration-500 ease-in-out will-change-transform
+          transition-transform duration-500 ease-in-out will-change-transform px-2 md:px-0
           ${visible ? 'translate-y-0' : '-translate-y-[200%]'}`}
       >
         <div className="navbar pointer-events-auto rounded-full w-full md:w-[70vw] h-[17vw] sm:h-[9vw] md:h-[5.5vw]
@@ -84,11 +84,11 @@ const Navbar = () => {
           <button
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
-            className="flex flex-col gap-1 md:hidden p-2"
+            className="flex flex-col gap-1 md:hidden p-2 "
           >
-            <div className="h-[1px] w-[18px] bg-red-900"></div>
-            <div className="h-[1px] w-[18px] bg-red-900"></div>
-            <div className="h-[1px] w-[18px] bg-red-900"></div>
+            <div className="h-[2px] w-[20px] bg-[#3f84dc] rounded-full"></div>
+            <div className="h-[2px] w-[20px] bg-[#3f84dc] rounded-full"></div>
+            <div className="h-[2px] w-[20px] bg-[#3f84dc] rounded-full"></div>
           </button>
         </div>
       </div>
@@ -105,12 +105,12 @@ const Navbar = () => {
       <aside
         className={`md:hidden fixed top-0 right-0 z-[70] h-full w-[75vw] max-w-[320px]
           bg-white/10 backdrop-blur-xl border-l border-white/20 shadow-2xl
-          text-gray-300 flex flex-col px-6 py-6
+          text-gray-900 flex flex-col  py-6
           transition-transform duration-500 ease-in-out will-change-transform
           ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
       >
-        <div className="flex items-center justify-between">
-          <div className="font-semibold font-[Plus_Jakarta_Sans] italic text-lg">Ahaan</div>
+        <div className="flex items-center justify-between border-white/20  border-b-1 px-6">
+          <div className="font-semibold font-[Plus_Jakarta_Sans] italic text-lg ">Ahaan</div>
           <button
             onClick={() => setMenuOpen(false)}
             aria-label="Close menu"
@@ -120,7 +120,7 @@ const Navbar = () => {
           </button>
         </div>
 
-        <nav className="mt-10 flex flex-col gap-6 text-lg">
+        <nav className="mt-10 flex flex-col gap-6 text-lg px-6">
           {links.map((link, i) => (
             <a
               key={link}
