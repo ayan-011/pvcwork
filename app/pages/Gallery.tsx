@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 // Put your photos in the /public/gallery folder, then list them here.
 // Add or remove lines freely; the grid and the fullscreen slider adjust automatically.
-const images: { src: string; alt: string }[] = [
+const images: { src: string; alt: string; hideOnMd?: boolean }[] = [
   // PVC work
   { src: "/gallery/pvc-1.jpg", alt: "PVC wall panel" },
   { src: "/gallery/pvc-2.jpg", alt: "PVC ceiling design" },
@@ -22,7 +23,7 @@ const images: { src: string; alt: string }[] = [
   { src: "/gallery/wood-5.jpg", alt: "Wooden wardrobe" },
   { src: "/gallery/wood-6.jpg", alt: "Modular cupboard" },
   { src: "/gallery/wood-7.jpg", alt: "Wooden wardrobe" },
-  { src: "/gallery/wood-8.jpg", alt: "Modular cupboard" },
+  { src: "/gallery/wood-8.jpg", alt: "Modular cupboard", hideOnMd: true },
 ];
 
 const SWIPE_THRESHOLD = 50; // px
@@ -101,16 +102,16 @@ export default function Gallery() {
 
   return (
     <>
-      <div className="relative z-10 min-h-screen flex flex-col gap-[5vw] sm:px-6 px-0 py-[3vw]">
-        <div className=" text-center flex flex-col gap-[4vw] items-center ">
+      <div className="relative z-10 min-h-screen flex flex-col gap-[5vw] sm:px-6 px-0 py-[3vw] bg-red-">
+        <div className=" text-center flex flex-col gap-[2vw] items-center ">
           <h2
-            className="text-[7vw] sm:text-5xl md:text-[3.4vw] font-bold tracking-tight text-gray-600 
+            className="text-[7vw] sm:text-3xl  md:text-[3.4vw] font-bold tracking-tight text-gray-600 
                        px-6 sm:px-0 select-none"
           >
             Our Gallery
           </h2>
 
-          <div className="max-w-4xl lg:max-w-[62vw]  flex flex-col gap-5 text-md sm:text-[2.4vw] md:text-[1.4vw] lg:[2vw] tracking-tighter sm:tracking-tight text-gray-500 px-3 sm:px-0 bg- ">
+          <div className="max-w-4xl sm:max-w-[78vw] md:max-w-[65vw] lg:max-w-[62vw]  flex flex-col gap-5 text-md sm:text-[2.4vw] md:text-[1.7vw] lg:text-[1.4vw] lg:[2vw] tracking-tighter sm:tracking-tight text-gray-500 px-3 sm:px-0 bg- ">
             <p className="leading-relaxed tracking-tight sm:tracking-normal">
               We offer a wide range of premium woodwork and PVC panel solutions, including wall
               panels, wardrobes, modular cupboards, ceiling designs, and decorative fittings.
@@ -128,8 +129,10 @@ export default function Gallery() {
               key={img.src}
               type="button"
               onClick={() => setActive(i)}
-              className="-mt-px -ml-px block aspect-square overflow-hidden border border-[#3f84dc] focus:outline-none 
-              focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[#3f84dc]"
+              className={`-mt-px -ml-px block aspect-square overflow-hidden border border-[#3f84dc] focus:outline-none 
+  focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[#3f84dc] ${img.hideOnMd ? "md:hidden lg:block" : ""
+                }`}
+
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -142,45 +145,44 @@ export default function Gallery() {
           ))}
         </div>
 
-        {active !== null && (
-          <div
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-black/60 backdrop-blur-md"
-            onClick={close}
-            onTouchStart={onTouchStart}
-            onTouchEnd={onTouchEnd}
-            role="dialog"
-            aria-modal="true"
-          >
-            {/* Side buttons: md and up only */}
-            <ArrowButton
-              direction="prev"
-              onClick={prev}
-              className="hidden md:block absolute left-6 top-1/2 -translate-y-1/2"
-            />
+        {active !== null &&
+  createPortal(
+    <div
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-black/60 backdrop-blur-md"
+      onClick={close}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      role="dialog"
+      aria-modal="true"
+    >
+      <ArrowButton
+        direction="prev"
+        onClick={prev}
+        className="hidden md:block absolute left-6 top-1/2 -translate-y-1/2"
+      />
 
-            {/* Image (clicking it does not close) */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={images[active].src}
-              alt={images[active].alt}
-              onClick={(e) => e.stopPropagation()}
-              draggable={false}
-              className="max-h-[75vh] max-w-[92vw] object-contain shadow-2xl select-none md:max-h-[90vh] md:max-w-[90vw]"
-            />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={images[active].src}
+        alt={images[active].alt}
+        onClick={(e) => e.stopPropagation()}
+        draggable={false}
+        className="max-h-[75vh] max-w-[92vw] object-contain shadow-2xl select-none md:max-h-[90vh] md:max-w-[90vw]"
+      />
 
-            <ArrowButton
-              direction="next"
-              onClick={next}
-              className="hidden md:block absolute right-6 top-1/2 -translate-y-1/2"
-            />
+      <ArrowButton
+        direction="next"
+        onClick={next}
+        className="hidden md:block absolute right-6 top-1/2 -translate-y-1/2"
+      />
 
-            {/* Buttons below the image: phone and sm only */}
-            <div className="flex items-center gap-8 md:hidden">
-              <ArrowButton direction="prev" onClick={prev} />
-              <ArrowButton direction="next" onClick={next} />
-            </div>
-          </div>
-        )}
+      <div className="flex items-center gap-8 md:hidden">
+        <ArrowButton direction="prev" onClick={prev} />
+        <ArrowButton direction="next" onClick={next} />
+      </div>
+    </div>,
+    document.body
+  )}
       </div>
     </>
   );

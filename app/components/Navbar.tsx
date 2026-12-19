@@ -53,7 +53,7 @@ const Navbar = () => {
     <>
       {/* NAVBAR (hides on scroll down) */}
       <div
-        className={`fixed top-3 inset-x-0 z-50 flex justify-center pointer-events-none
+        className={`fixed top-3 inset-x-0 z-40 flex justify-center pointer-events-none
           transition-transform duration-500 ease-in-out will-change-transform px-2 md:px-0
           ${visible ? 'translate-y-0' : '-translate-y-[200%]'}`}
       >
