@@ -29,7 +29,7 @@ const Welcome = () => {
                backdrop-blur-[20px] bg-white/80
                [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_20%)]"
             /> */}
-            <div className="relative z-10 min-h-screen flex flex-col gap-[14vw] items-center justify-center sm:px-6 px-0 py-20  bg-red- ">
+            <div className="relative z-10 min-h-screen flex flex-col gap-[14vw] md:gap-[4vw] items-center justify-center sm:px-6 px-0 py-20  bg-red- ">
                 <div className=" text-center flex flex-col gap-[4vw] bg-red- justify-center items-center md:mt-32 -mt-10">
                     <h2 className="text-[7vw] sm:text-5xl md:text-[3.4vw] font-bold tracking-tight text-gray-600 
                        px-6 sm:px-0 select-none ">

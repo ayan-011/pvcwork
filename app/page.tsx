@@ -164,7 +164,7 @@ function FloatingImage({
 // Each image scrolls differently (speed / driftX / spin), so the page feels layered.
 const FLOATING_IMAGES: FloatingImageProps[] = [
   // --- Home / top of the page ---
-  { src: "/toolsimg/measuretap.png", x: 7, y: 1.2, speed: -0.3, driftX: -0.03, rotate: -10, spin: -0.01, className: "w-[22vw] sm:w-[14vw] float-image" },
+  { src: "/toolsimg/measuretap.png", x: 7, y: 0.5, speed: -0.3, driftX: -0.03, rotate: -10, spin: -0.01, className: "w-[22vw] sm:w-[14vw] float-image" },
   { src: "/toolsimg/grinder.png", x: 85, y: 4, speed: -0.8, driftX: 0.02, rotate: 12, spin: 0.01, className: "w-[14vw] sm:w-[9vw] opacity-40 sm:blur-sm blur-[2px] float-image" },
   { src: "/toolsimg/drill.png", x: 1, y: 10, speed: -0.5, driftX: 0.04, rotate: 19, className: "w-[20vw] sm:w-[12vw] float-image rotate-23" },
   { src: "/toolsimg/hammerdrill.png", x: 55, y: 14, speed: 0.4, driftX: 0, rotate: 5, className: "hidden sm:block w-[10vw] blur-md opacity-80 float-image" },
