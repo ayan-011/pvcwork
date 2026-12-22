@@ -1,5 +1,5 @@
 import React from 'react'
-import Navbar from '../components/Navbar'
+import Navbar from '../components/Navbar' 
 
 const Home = () => {
   return (
@@ -16,7 +16,9 @@ const Home = () => {
     {/* Tagline */}
     <h1 className="text-[10vw] md:text-[7vw] lg:text-[6vw] sm:font-bold  font-extrabold tracking-tight text-gray-600 
     leading-[11vw] sm:leading-none font-[Plus_Jakarta_Sans]">
-      <span className="text-[#3f84dc] italic">Elegance</span> in Wood,
+      <span className="text-[#3f84dc] italic">Elegance </span>
+      
+       in Wood,
       <br />
       Excellence in Panels.
     </h1>
