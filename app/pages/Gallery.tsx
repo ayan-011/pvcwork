@@ -102,7 +102,7 @@ export default function Gallery() {
 
   return (
     <>
-      <div className="relative z-10 min-h-screen flex flex-col gap-[5vw] sm:px-6 px-0 py-[3vw] bg-red-">
+      <section id="gallery" className="relative z-10 min-h-screen flex flex-col gap-[5vw] sm:px-6 px-0 py-[3vw] bg-red-">
         <div className=" text-center flex flex-col gap-[2vw] items-center ">
           <h2
             className="text-[7vw] sm:text-3xl  md:text-[3.4vw] font-bold tracking-tight text-gray-600 
@@ -183,7 +183,7 @@ export default function Gallery() {
     </div>,
     document.body
   )}
-      </div>
+      </section>
     </>
   );
 }
