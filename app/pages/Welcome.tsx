@@ -4,6 +4,8 @@ import React from 'react'
 import { useRef, useState } from "react";
 import { Play, Pause } from "lucide-react";
 
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+
 const Welcome = () => {
    const videoRef = useRef<HTMLVideoElement>(null);
     const [isPlaying, setIsPlaying] = useState(true);
@@ -21,6 +23,21 @@ const Welcome = () => {
         setIsPlaying(false);
     }
 };
+
+// video transition
+const sectionRef = useRef(null);
+const { scrollYProgress } = useScroll({
+  target: sectionRef,
+  offset: ["start end", "start 60%"], // finishes much sooner
+});
+const smoothProgress = useSpring(scrollYProgress, {
+  stiffness: 300,
+  damping: 40,
+  restDelta: 0.001,
+});
+
+const width = useTransform(scrollYProgress, [0, 1], ["80%", "100%"]);
+// video transition
 
     return (
         <div className="relative w-full min-h-screen">
@@ -60,30 +77,33 @@ const Welcome = () => {
                 </div>
 
                 {/* video */}
-                <div className="video relative w-full  h-[70vw] sm:h-[60vw]  md:h-[45vw] bg- md:rounded-[2vw] overflow-hidden">
+                <div ref={sectionRef} className="w-full">
+  <motion.div
+    style={{ width }}
+    className="video relative mx-auto h-[70vw] sm:h-[60vw] md:h-[45vw] md:rounded-[2vw] overflow-hidden"
+  >
+    <video
+      ref={videoRef}
+      src="/video.mp4"
+      muted
+      autoPlay
+      loop
+      playsInline
+      className="w-full h-full object-cover"
+    />
 
-                    <video
-                        ref={videoRef}
-                        src="/video.mp4"
-                        muted
-                        autoPlay
-                        loop
-                        playsInline
-                        className="w-full h-full object-cover"
-                    />
-
-                    <button
-                        onClick={toggleVideo}
-                        className="absolute bottom-[3vw] right-[3vw] z-10 w-9 h-9 sm:w-[3vw] sm:h-[3vw]   rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-white/40 transition"
-                    >
-                        {isPlaying ? (
-                            <Pause className="w-4 h-4 sm:w-[1.5vw] sm:h-[1.5vw]" />
-                        ) : (
-                            <Play className="w-4 h-4 sm:w-[1.5vw] sm:h-[1.5vw]" />
-                        )}
-                    </button>
-
-                </div>
+    <button
+      onClick={toggleVideo}
+      className="absolute bottom-[3vw] right-[3vw] z-10 w-9 h-9 sm:w-[3vw] sm:h-[3vw] rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-white/40 transition"
+    >
+      {isPlaying ? (
+        <Pause className="w-4 h-4 sm:w-[1.5vw] sm:h-[1.5vw]" />
+      ) : (
+        <Play className="w-4 h-4 sm:w-[1.5vw] sm:h-[1.5vw]" />
+      )}
+    </button>
+  </motion.div>
+</div>
                 {/* Video  */}
 
 
