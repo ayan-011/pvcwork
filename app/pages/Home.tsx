@@ -33,12 +33,12 @@ const Home = () => {
     {/* Buttons */}
     <div className="flex gap-[1.5vw] mt-[3vw] ">
       <button className="px-[5vw] py-[3vw] sm:px-[4vw] sm:py-[1.5vw]  md:px-[3vw] md:py-[1vw]  rounded-full bg-[#3f84dc]
-       text-white font-medium  text-[4vw] sm:text-[2vw] md:text-[1vw] cursor-pointer hover:bg-[#2882f7e7]  ">
+       text-white    text-[4vw] sm:text-[2vw] md:text-[1vw] cursor-pointer hover:bg-[#2882f7e7]  font-semibold">
         View Services
       </button>
 
       <button className="px-[5vw] py-[3vw] sm:px-[4vw] sm:py-[1.5vw]  md:px-[3vw] md:py-[1vw]  rounded-full border border-gray-500
-       text-gray-500 font-medium text-[4vw] sm:text-[2vw] md:text-[1vw] cursor-pointer">
+       text-gray-500 font-semibold text-[4vw] sm:text-[2vw] md:text-[1vw] cursor-pointer">
         Know More
       </button> 
     </div>
