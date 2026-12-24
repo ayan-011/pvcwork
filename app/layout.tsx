@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "PVC wall panels service",
     "PVC panels Ghaziabad",
     "PVC wall designs",
-    "furniture services",
+    
   ],
 };
 
